@@ -20,7 +20,6 @@
 #define NUM 2
 #define FUN 3
 #define UTIL 4
-#define GAME 5
 
 // navigation bindings for back/forward and prev tab/next tab
 #define BACK &kp LC(LBKT)
@@ -116,37 +115,26 @@ MAKE_HRM(hmr_meh, &kp, &comma_morph, KEYS_L THUMBS)
             bindings = <&kp QMARK>, <&kp EXCL>;
             mods = <(MOD_LSFT|MOD_RSFT)>;
         };
-
-        // sticky shift - caps lock
-        tdcaps: tap_dance_0 {
-            compatible = "zmk,behavior-tap-dance";
-            #binding-cells = <0>;
-            tapping-term-ms = <200>;
-            bindings = <&sk LSHFT>, <&caps_word>;
-        };
     };
     keymap {
         compatible = "zmk,keymap";
-        default_layer {
-            display-name = "Main";
+        default_layer { // ColemakDHm
             bindings = <
-            &kp Q         &kp W         &kp E            &kp R            &kp T              &kp Y         &kp U              &kp I            &kp O         &kp P 
-            &hml LCTRL A  &hml LALT S   &hml LGUI D      &hml LSHFT F     &kp G              &kp H         &hmr RSHFT J       &hmr RGUI K      &hmr LALT L   &hmr RCTRL APOS
- &kp TAB    &kp Z         &kp X         &hml MEH C       &hml HYP V       &kp B              &kp N         &hmr HYP M         &comma_morph     &dot_morph    &kp FSLH      &to GAME
-                                        &lt UTIL ESC     &lt NAV SPACE    &tdcaps          &kp RET       &lt NUM BSPC       &lt FUN DEL
+            &kp Q         &kp W         &kp F            &kp P            &kp B              &kp J         &kp L              &kp U            &kp Y         &kp APOS 
+            &hml LCTRL A  &hml LALT R   &hml LGUI S      &hml LSHFT T     &kp G              &kp M         &hmr RSHFT N       &hmr RGUI E      &hmr LALT I   &hmr RCTRL O
+&kp TAB    &kp Z         &kp X         &hml MEH C       &hml HYP D       &kp V              &kp K         &hmr HYP H         &hmr_meh MEH 0   &dot_morph    &kp FSLH      &kp TAB
+                                        &lt UTIL ESC     &lt NAV SPACE    &sk LSHFT       &kp RET       &lt NUM BSPC       &lt FUN DEL
             >;
         };
         nav_layer { 
-            display-name = "Nav";
             bindings = <
             ___          ___          ___             ___             ___                &kp INS       &kp HOME          &kp UP          &kp END       &kp PAGE_UP 
             &kp LCTRL     &kp LALT     &kp LGUI       &kp LSHFT       ___                ___           &kp LEFT          &kp DOWN        &kp RIGHT     &kp PAGE_DOWN
-___    ___           ___          &kp MEH         &kp HYP         ___                ___          &kp GRAVE         ___             ___      		___	  ___
+BACK    ___           ___          &kp MEH         &kp HYP         ___                ___          &kp GRAVE         ___             ___      		___	  FWD
                                        ___            ___             ___                &kp RET       &kp BSPC          &kp DEL
             >;
         }; 
         num_layer {
-            display-name = "Numbers";
             bindings = <
             &kp PLUS     &kp N7       &kp N8          &kp  N9         &kp STAR           ___           ___               ___             ___           ___ 
             &kp N0       &kp N4       &kp N5          &kp  N6         &kp EQUAL          ___           &kp LSHFT         &kp LGUI        &kp LALT      &kp LCTRL
@@ -155,7 +143,6 @@ ___    ___           ___          &kp MEH         &kp HYP         ___           
             >;
         };
         fun_layer {
-            display-name = "Function";
             bindings = <
             &kp F12      &kp F7       &kp F8          &kp F9          ___                ___           ___               ___             ___           ___
             &kp F11      &kp F4       &kp F5          &kp F6          ___                ___           &kp LSHFT         &kp LGUI        &kp LALT      &kp LCTRL 
@@ -164,22 +151,20 @@ ___    ___           ___          &kp MEH         &kp HYP         ___           
             >;
         };
         util_layer {
-            display-name = "Utility";
             bindings = <
             &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2    &bt BT_CLR      ___                ___           ___               &kp C_VOL_UP    ___           ___
             &kp LCTRL     &kp LALT     &kp LGUI       &kp LSHFT      ___                ___           ___                &kp C_VOL_DN    ___           ___ 
-&kp LBKT     ___          ___          ___             &kp HYP        ___                ___           ___               ___             ___           ___             &kp RBKT
+&studio_unlock ___          ___          ___             &kp HYP        ___                ___           ___               ___             ___           ___             &kp RBKT
                                       ___             ___             ___                ___           ___               &kp C_MUTE
             >;
         };
-        gaming_layer {
-            display-name = "Gaming";
-            bindings = <
-            &kp TAB       &kp Q         &kp W         &kp E            &kp R                          &kp Y         &kp U              &kp I            &kp O         &kp P 
-            &kp LSHFT     &kp A         &kp S         &kp D            &kp F                          &kp H         &kp J              &kp K            &kp L         &kp SEMI
- &kp ESC    &kp LCTRL     &kp Z         &kp X         &kp C            &kp V                          &kp N         &kp M              &kp COMMA        &kp DOT       &kp FSLH      &to BASE
-                                        &kp LALT      &kp SPACE        &kp LSHFT                      &kp RET       &kp BSPC           &kp DEL
-            >;
+       
+        extra1 {
+            status = "reserved";
+        };
+
+        extra2 {
+            status = "reserved";
         };
     };
 };
