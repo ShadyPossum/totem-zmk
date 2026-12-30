@@ -16,6 +16,6 @@ manifest:
       revision: v0.3
     - name: zmk-dongle-display
       remote: ShadyPossum
-      revision: v0.3
+      revision: my-layout
   self:
     path: config
