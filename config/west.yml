@@ -4,8 +4,8 @@ manifest:
       url-base: https://github.com/zmkfirmware
     - name: urob
       url-base: https://github.com/urob
-    - name: englmaxi
-      url-base: https://github.com/englmaxi
+    - name: ShadyPossum
+      url-base: https://github.com/ShadyPossum
   projects:
     - name: zmk
       remote: zmkfirmware
@@ -15,7 +15,7 @@ manifest:
       remote: urob
       revision: v0.3
     - name: zmk-dongle-display
-      remote: englmaxi
+      remote: ShadyPossum
       revision: v0.3
   self:
     path: config
